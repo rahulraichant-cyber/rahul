@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add teacher</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: white;
+        }
+
+        .sidebar {
+            width: 240px;
+            background: #1f2a4d;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 0;
+        }
+
+        .profile {
+            text-align: center;
+            padding-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .avatar img {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 10px;
+            display: block;
+        }
+
+        .profile h4 {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .menu {
+            list-style: none;
+            margin-top: 25px;
+        }
+
+        .menu li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 25px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .menu li img {
+            width: 18px;
+            height: 18px;
+            object-fit: contain;
+        }
+
+        .menu li {
+            margin: 5px 15px;
+            border-radius: 8px;
+        }
+
+        .menu li:hover,
+        .menu li.active {
+            background: #4da3ff;
+        }
+
+
+        .badge {
+            margin-left: auto;
+            background: #4da3ff;
+            color: white;
+            font-size: 10px;
+            padding: 3px 6px;
+            border-radius: 10px;
+        }
+
+
+        .main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .topbar {
+            height: 60px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 40px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .page-title {
+            font-size: 22px;
+            color: #333;
+        }
+
+        .save-btn {
+            background: #4da3ff;
+            border: none;
+            padding: 10px 22px;
+            color: #fff;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .content {
+            padding: 40px 60px;
+        }
+
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 35px 60px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            font-size: 14px;
+            color: #555;
+            margin-bottom: 8px;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            padding: 12px 14px;
+            border: 1px solid #dcdcdc;
+            border-radius: 6px;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        textarea {
+            resize: none;
+            height: 130px;
+        }
+
+        @media(max-width:900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="sidebar">
+        <div class="profile">
+            <div class="avatar">
+                <img src="photos/Screenshot 2026-02-17 115017.png">
+            </div>
+            <h4>Nurillo Suyunboyev</h4>
+        </div>
+
+        <ul class="menu">
+            <a style="text-decoration:none;color:#fff;" href="dashboard.html">
+                <li><img src="photos/home-2.png">Dashboard</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="teachers.html">
+                <li class="active"><img src="photos/home-2.png">Teachers</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="students.html">
+                <li><img src="photos/teacher.png">Students</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="billing.html">
+                <li><img src="photos/bank.png">Billing</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="settings.html">
+                <li><img src="photos/setting-2.png">Settings and profile</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="exams.html">
+                <li><img src="photos/chart-square.png">Exams</li>
+            </a>
+
+            <a style="text-decoration:none;color:#fff;" href="features.html">
+                <li><img src="photos/bank.png">Features <span class="badge">NEW</span></li>
+            </a>
+        </ul>
+    </div>
+
+    <div class="main">
+
+        <div class="topbar">
+            <div class="page-title">Add teacher</div>
+            <button class="save-btn" id="saveBtn">Save</button>
+        </div>
+
+        <div class="content">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="fullName" placeholder="Full Name">
+                </div>
+
+                <div class="form-group">
+                    <label>Class</label>
+                    <select id="class">
+                        <option>Class</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Email address</label>
+                    <input type="email" id="email" placeholder="Email address">
+                </div>
+
+                <div class="form-group">
+                    <label>Gender</label>
+                    <select id="gender">
+                        <option>Gender</option>
+                        <option>Male</option>
+                        <option>Female</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Subject</label>
+                    <select id="subject">
+                        <option>Subject</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Age</label>
+                    <input type="number" id="age" placeholder="Age">
+                </div>
+
+
+                <div class="form-group">
+                    <label>About</label>
+                    <textarea id="about" placeholder="About"></textarea>
+                </div>
+
+
+                <div class="form-group">
+                    <label>Import Img</label>
+                    
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <script>
+        document.getElementById("saveBtn").addEventListener("click", function () {
+            const teacher = {
+                id: Date.now(), 
+                fullName: document.getElementById("fullName").value,
+                class: document.getElementById("class").value,
+                email: document.getElementById("email").value,
+                gender: document.getElementById("gender").value,
+                subject: document.getElementById("subject").value,
+                age: document.getElementById("age").value,
+                about: document.getElementById("about").value,
+            };
+
+            
+            let teachers = JSON.parse(localStorage.getItem("teachers")) || [];
+
+            
+            teachers.push(teacher);
+
+            
+            localStorage.setItem("teachers", JSON.stringify(teachers));
+
+            
+            window.location.href = "teachers.html";
+        });
+    </script>
+</body>
+
+</html>
